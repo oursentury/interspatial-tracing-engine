@@ -2,9 +2,9 @@ use anyhow::{Context, Result};
 use tracing::info;
 
 mod config;
-mod eventsink;
+mod event_sink;
 mod orderbook;
-mod tradetape;
+mod trade_tape;
 mod wsclient;
 
 #[tokio::main]

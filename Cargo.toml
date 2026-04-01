@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/ingestor", "crates/detector"]
+members = ["crates/ingestor", "crates/detector", "crates/executor"]
 resolver = "2"
 
 [workspace.dependencies]
