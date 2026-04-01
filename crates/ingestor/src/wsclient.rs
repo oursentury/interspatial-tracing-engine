@@ -1,7 +1,7 @@
 use crate::config::Config;
-use crate::eventsink::EventSink;
+use crate::event_sink::EventSink;
 use crate::orderbook::{Orderbook, OrderbookPayload};
-use crate::tradetape::{Trade, TradeTape};
+use crate::trade_tape::{Trade, TradeTape};
 use anyhow::{Context, Result};
 use detector::{Detector, MarketSnapshot};
 use futures_util::{SinkExt, StreamExt};
@@ -83,7 +83,7 @@ async fn connect_and_stream(cfg: &Config) -> Result<()> {
         ]
     });
     write
-        .send(Message::Text(sub.to_string()))
+        .send(Message::Text(sub.to_string().into()))
         .await
         .context("failed to send subscription")?;
 
@@ -124,7 +124,7 @@ async fn connect_and_stream(cfg: &Config) -> Result<()> {
             _ = heartbeat.tick() => {
                 // Bybit-level application heartbeat.
                 let ping = serde_json::json!({"op": "ping"});
-                write.send(Message::Text(ping.to_string())).await
+                write.send(Message::Text(ping.to_string().into())).await
                     .context("failed to send heartbeat ping")?;
             }
         }

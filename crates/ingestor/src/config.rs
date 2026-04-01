@@ -53,9 +53,9 @@ pub struct ExitConfig {
 ///
 /// Example override: `MOMENTUM__FEED__SYMBOL=ETHUSDT`
 pub fn load() -> Result<Config> {
-    let cfg = config::Config::builder()
-        .add_source(config::File::with_name("config/demo"))
-        .add_source(config::Environment::with_prefix("MOMENTUM").separator("__"))
+    let cfg = ::config::Config::builder()
+        .add_source(::config::File::with_name("config/demo"))
+        .add_source(::config::Environment::with_prefix("MOMENTUM").separator("__"))
         .build()
         .context("failed to build config")?;
 

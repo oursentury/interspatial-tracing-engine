@@ -13,3 +13,7 @@ tracing-subscriber = { workspace = true }
 chrono = { workspace = true }
 uuid = { workspace = true }
 ordered-float = { workspace = true }
+detector = { path = "../detector" }
+tokio-tungstenite = { version = "0.26", features = ["rustls-tls-native-roots"] }
+futures-util = "0.3"
+config = "0.15"

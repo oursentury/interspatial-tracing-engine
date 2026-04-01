@@ -1,0 +1,17 @@
+[project]
+name = "momentum-research"
+version = "0.1.0"
+description = "Research and analysis for the Momentum trading system"
+dependencies = [
+    "pandas",
+    "numpy",
+    "polars",
+    "matplotlib",
+    "plotly",
+    "scikit-learn",
+    "pyarrow",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"

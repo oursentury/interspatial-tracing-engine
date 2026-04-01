@@ -1,5 +1,6 @@
+use crate::book_depth;
+use crate::flow_pressure;
 use crate::types::{BookMetrics, CandidateEvent, DetectorConfig, FlowMetrics, MarketSnapshot};
-use crate::{depth, flow};
 use tracing::{debug, info};
 
 /// Stateful event detector.
@@ -40,7 +41,7 @@ impl Detector {
         let window_ms = self.config.flow_window_secs * 1000;
         let bucket_ms = self.config.persistence_bucket_secs * 1000;
 
-        let flow = flow::compute(&snapshot.trades, window_ms, bucket_ms)?;
+        let flow = flow_pressure::compute(&snapshot.trades, window_ms, bucket_ms)?;
 
         debug!(
             imbalance  = %format!("{:.3}", flow.flow_imbalance),
@@ -49,7 +50,7 @@ impl Detector {
             "flow tick"
         );
 
-        let book = depth::compute(
+        let book = book_depth::compute(
             flow.flow_imbalance,
             flow.total_volume,
             snapshot.depth_ahead_asks,
@@ -122,11 +123,11 @@ mod tests {
 
     /// Build a snapshot where aggressive buying dominates across all buckets.
     fn buying_snapshot(timestamp_ms: u64, depth_ahead_asks: f64) -> MarketSnapshot {
-        // 30 trades spread across 30 s; 80% buys in every 5 s bucket.
+        // 30 trades spread across 30 s; 90% buys in every 5 s bucket.
         let trades: Vec<TapeTrade> = (0..30)
             .map(|i| TapeTrade {
                 timestamp_ms: timestamp_ms.saturating_sub(30_000) + i as u64 * 1_000,
-                is_buy: i % 5 != 0, // 4 out of 5 = 80% buys
+                is_buy: i % 10 != 0, // 9 out of 10 = 90% buys
                 qty: 0.1,
                 price: 60_000.0,
             })

@@ -1,5 +1,5 @@
-pub mod depth;
-pub mod flow;
+pub mod book_depth;
+pub mod flow_pressure;
 pub mod rules;
 pub mod types;
 
