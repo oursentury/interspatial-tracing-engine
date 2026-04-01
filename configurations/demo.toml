@@ -1,0 +1,50 @@
+# =============================================================================
+# Momentum — demo configuration (Bybit testnet)
+# All secrets must be supplied via environment variables, never in this file.
+# Override any value with MOMENTUM__SECTION__KEY=value at runtime.
+# =============================================================================
+
+[feed]
+symbol          = "BTCUSDT"
+ws_url          = "wss://stream-testnet.bybit.com/v5/public/linear"
+orderbook_depth = 50          # subscribe to orderbook.50.*
+
+# =============================================================================
+# Event detector thresholds
+# Tune these after running for a few hours and inspecting the raw event log.
+# Target roughly 2-10 candidate events per hour when starting out.
+# =============================================================================
+[detector]
+flow_window_secs       = 30   # rolling window for aggressive flow measurement
+persistence_bucket_secs = 5   # sub-bucket width used for persistence scoring
+flow_imbalance_min     = 0.65  # |imbalance| must exceed this  (range 0–1)
+persistence_min        = 0.70  # fraction of buckets with consistent pressure
+thinness_min           = 0.30  # volume_rate / depth_ahead must exceed this
+min_volume             = 0.5   # minimum total volume in window (BTC) — noise floor
+cooldown_secs          = 30   # suppress further events for this long after a fire
+book_levels_ahead      = 20   # number of book levels used for depth_ahead
+
+# =============================================================================
+# Event log
+# =============================================================================
+[event_log]
+path = "data/events/events.jsonl"
+
+# =============================================================================
+# Fee model
+# Round-trip taker fee: 2 × 0.055% = 0.11% = 11 bps (Bybit default).
+# The executor uses these to compute trail_activation_bps automatically.
+# =============================================================================
+[fees]
+taker_bps = 11.0              # round-trip fee in basis points
+
+# =============================================================================
+# Exit parameters (used by the executor crate, built in a later slice)
+# =============================================================================
+[exit]
+# Trailing stop does not activate until the trade has covered 2× round-trip fees.
+trail_activation_bps = 22.0   # 2 × taker_bps
+trail_offset_bps     = 8.0    # trail stop sits this many bps behind best price
+hard_stop_bps        = 10.0   # initial hard stop before trail activates
+max_hold_secs        = 30     # exit flat if neither stop triggers within this time
+entry_timeout_secs   = 2      # cancel unfilled entry order after this many seconds
