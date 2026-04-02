@@ -192,6 +192,8 @@ impl CandidateEvent {
 
 #[derive(Debug, Clone, Deserialize)]
 pub struct DetectorConfig {
+    /// Optional path to a position lock file.
+    pub position_lock_path: Option<String>,
     pub flow_window_secs: u64,
     pub flow_imbalance_min: f64,
     pub persistence_min: f64,

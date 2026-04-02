@@ -89,7 +89,9 @@ async fn connect_and_stream(cfg: &Config) -> Result<()> {
 
     let mut book = Orderbook::default();
     let mut tape = TradeTape::new(cfg.detector.flow_window_secs);
-    let mut detector = Detector::new(cfg.detector.clone());
+    let mut detector_cfg = cfg.detector.clone();
+    detector_cfg.position_lock_path = Some(cfg.event_log.position_lock_path.clone());
+    let mut detector = Detector::new(detector_cfg);
     let mut sink = EventSink::new(&cfg.event_log.path)?;
 
     // Consume the immediate tick so the first real tick fires after HEARTBEAT_SECS.

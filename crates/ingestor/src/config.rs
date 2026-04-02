@@ -13,6 +13,7 @@ pub struct Config {
     /// Exit parameters are read here so the config file is the single source
     /// of truth; they are used by the executor crate (built in a later slice).
     pub exit: ExitConfig,
+    pub bybit: BybitConfig,
 }
 
 #[derive(Debug, Deserialize, Clone)]
@@ -25,12 +26,21 @@ pub struct FeedConfig {
 #[derive(Debug, Deserialize, Clone)]
 pub struct EventLogConfig {
     pub path: String,
+    /// Path to a lock file created by the executor while a position is open.
+    /// The detector will suppress new events if this file exists.
+    pub position_lock_path: String,
 }
 
 #[derive(Debug, Deserialize, Clone)]
 pub struct FeesConfig {
     /// Round-trip taker fee in basis points (both legs combined).
     pub taker_bps: f64,
+}
+
+#[derive(Debug, Deserialize, Clone)]
+pub struct BybitConfig {
+    pub rest_url: String,
+    pub private_ws_url: String,
 }
 
 #[derive(Debug, Deserialize, Clone)]

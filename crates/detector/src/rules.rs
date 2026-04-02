@@ -30,7 +30,7 @@ impl Detector {
     ///
     /// Returns `Some(event)` if the rule fires, `None` otherwise.
     pub fn check(&mut self, snapshot: &MarketSnapshot) -> Option<CandidateEvent> {
-        if self.position_open {
+        if self.position_open || self.is_lock_file_present() {
             return None;
         }
 
@@ -84,6 +84,13 @@ impl Detector {
         Some(event)
     }
 
+    fn is_lock_file_present(&self) -> bool {
+        match &self.config.position_lock_path {
+            None => false,
+            Some(p) => std::path::Path::new(p).exists(),
+        }
+    }
+
     fn in_cooldown(&self, now_ms: u64) -> bool {
         match self.last_event_ms {
             None => false,
@@ -110,6 +117,7 @@ mod tests {
 
     fn config() -> DetectorConfig {
         DetectorConfig {
+            position_lock_path: None,
             flow_window_secs: 30,
             flow_imbalance_min: 0.65,
             persistence_min: 0.70,
