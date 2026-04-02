@@ -16,8 +16,9 @@ async fn main() -> Result<()> {
     info!(
         symbol    = %cfg.feed.symbol,
         ws_url    = %cfg.feed.ws_url,
+        rest_url  = %cfg.bybit.rest_url,
         event_log = %cfg.event_log.path,
-        "ingestor starting"
+        "momentum starting"
     );
 
     wsclient::run(cfg).await
